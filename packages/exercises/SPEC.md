@@ -30,6 +30,7 @@ own words.
   `<p role="alert">Could not load the data.</p>` if it fails. Load on mount, in the browser, and abort
   when the component goes away. Either message stands in place of everything below the heading.
 - Say "1 present", not "1 presents".
+- A row of three or more buttons wraps (`flex flex-wrap gap-2`), so that it fits a phone.
 - The component is rendered on a server first. The first render must not read the clock, `Math.random`,
   `localStorage` or any other browser API, and must be the same in both places.
 - Stop every timer, request, sound, object URL and listener when the component goes away.

@@ -1,1 +1,4 @@
-{ "extends": "@repo/typescript-config/base.json", "include": ["src", "vitest.config.ts"] }
+{
+  "extends": "@repo/typescript-config/base.json",
+  "include": ["src", "vitest.config.ts", "vitest.setup.ts"]
+}

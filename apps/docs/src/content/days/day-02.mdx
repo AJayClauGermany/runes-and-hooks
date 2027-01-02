@@ -1,0 +1,31 @@
+---
+summary: A counter that moves smoothly, and elements that come and go with a transition.
+---
+
+import { Day02 } from '@repo/react/day-02';
+import reactSource from '@repo/react/day-02?raw';
+import SvelteDay02 from '@repo/svelte/day-02';
+import svelteSource from '@repo/svelte/day-02?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Merry Munch-o-Meter" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day02 slot="react" client:load />
+  <SvelteDay02 slot="svelte" client:load />
+</Comparison>
+
+## What differs
+
+- **The moving number.** Svelte has it in the box: a `Tween` holds the real count as `target`, and
+  `current` follows it. React has nothing for this, so `useSmoothNumber` moves a second state on every
+  frame, in an effect that also stops it. In a real app, many would use a library here, such as Motion.
+- **Going away.** `transition:scale` also plays when a cookie is removed: Svelte keeps the element until
+  the transition ends. React removes the element at once, so its cookies vanish without one. React 19
+  has no answer of its own to that.
+- **Popping in.** Svelte's `{#key}` and React's `key` do the same: a new mood makes a new element. In
+  React that starts a CSS animation, which also plays as the page opens. Svelte's `in:scale` plays only
+  for a change.
+
+The buttons and the mood are the same in both: one number, and everything else follows from it.
