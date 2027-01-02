@@ -1,0 +1,36 @@
+---
+summary: Falling snow from a component with two props, which CSS moves and both frameworks only describe.
+---
+
+import { Day14 } from '@repo/react/day-14';
+import reactSource from '@repo/react/day-14?raw';
+import reactSnowfall from '@repo/react/day-14/Snowfall.tsx?raw';
+import SvelteDay14 from '@repo/svelte/day-14';
+import svelteSource from '@repo/svelte/day-14?raw';
+import svelteSnowfall from '@repo/svelte/day-14/Snowfall.svelte?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Snowfall Symphony" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison
+  {...{ reactSource, svelteSource }}
+  reactParts={{ 'Snowfall.tsx': reactSnowfall }}
+  svelteParts={{ 'Snowfall.svelte': svelteSnowfall }}
+>
+  <Day14 slot="react" client:load />
+  <SvelteDay14 slot="svelte" client:load />
+
+## What differs
+
+- **A style variable.** `--drift` is not in React's types for styles, so TypeScript has to be told with
+  `as CSSProperties` that it is fine. In Svelte, `style:--drift` is a style like any other.
+- **A new speed.** In Svelte, only the duration and the delay depend on `speed`, so only those are set
+  again, and `flakes` does not run. React makes the whole list again and compares it with the one
+  before. It ends with the same few changes to the page.
+
+Little else differs, and the movement belongs to neither. It is a CSS animation with the same class in
+both, and the flakes come from a generator with a fixed seed, so that the server and the browser
+agree on them.
+
+</Comparison>
