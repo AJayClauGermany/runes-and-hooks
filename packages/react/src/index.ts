@@ -23,6 +23,7 @@ import { Day20 } from './day-20';
 import { Day21 } from './day-21';
 import { Day22 } from './day-22';
 import { Day23 } from './day-23';
+import { Day24 } from './day-24';
 
 export const days: Record<string, ComponentType> = {
   'day-00': Day00,
@@ -49,4 +50,5 @@ export const days: Record<string, ComponentType> = {
   'day-21': Day21,
   'day-22': Day22,
   'day-23': Day23,
+  'day-24': Day24,
 };

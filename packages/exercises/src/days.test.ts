@@ -18,7 +18,7 @@ import { layLights } from './day-19';
 import { pickOther, splitJoke } from './day-20';
 import { snowflake, snowflakeFileName } from './day-22';
 import { sendPost, timeOf } from './day-23';
-import { landing, sleighAt, type Destination } from './day-24';
+import { landing, linesThrough, sleighAt, type Destination } from './day-24';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -218,4 +218,19 @@ test('day 24: Santa flies the short way round', () => {
   expect(sleighAt(flight, 175)).toMatchObject({ next: { id: 'b' }, location: { lng: -175 } });
   expect(sleighAt(flight, landing(flight))).toMatchObject({ last: 2, next: undefined });
   expect(sleighAt([], 0)).toBeUndefined();
+});
+
+test('day 24: the route goes over the edge of the map, and not back across it', () => {
+  const through = (...lngs: number[]) =>
+    linesThrough(lngs.map((lng) => ({ location: { lat: 1, lng } }) as Destination)).map((line) =>
+      line.map(({ lng }) => lng),
+    );
+  expect(through()).toEqual([]);
+  expect(through(0)).toEqual([[0]]);
+  expect(through(0, 90, 170)).toEqual([[0, 90, 170]]);
+  expect(through(170, -170, 160)).toEqual([
+    [170, 190],
+    [-190, -170, -200],
+    [190, 160],
+  ]);
 });
