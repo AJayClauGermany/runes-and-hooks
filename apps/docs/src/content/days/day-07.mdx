@@ -1,0 +1,31 @@
+---
+summary: Text turned into code while you type, and a sound that an effect starts and stops.
+---
+
+import { Day07 } from '@repo/react/day-07';
+import reactSource from '@repo/react/day-07?raw';
+import SvelteDay07 from '@repo/svelte/day-07';
+import svelteSource from '@repo/svelte/day-07?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Morse Mischief" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day07 slot="react" client:load />
+  <SvelteDay07 slot="svelte" client:load />
+
+## What differs
+
+- **An input with a second job.** A change of the message also stops the sound. In React this is one more
+  line in `onChange`, which the input needs in any case. In Svelte, `bind:value` is enough for most
+  inputs. Here it takes a pair of functions, one to get the value and one to set it, which Svelte has
+  had since 5.9.
+- **What the effect follows.** React is told, in `[playing, morse]`. Svelte sees for itself that the
+  effect reads `playing` and, while it plays, `morse`.
+- **The code itself.** `morse` is worked out in each render in React, and is a `$derived` in Svelte.
+
+The effect is the same in both: `playMorse` returns a function that stops the
+sound, and that is just what an effect is asked to return.
+
+</Comparison>
