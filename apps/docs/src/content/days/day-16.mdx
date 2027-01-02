@@ -1,0 +1,31 @@
+---
+summary: A program that moves a robot step by step, and one change that touches much of the state.
+---
+
+import { Day16 } from '@repo/react/day-16';
+import reactSource from '@repo/react/day-16?raw';
+import SvelteDay16 from '@repo/svelte/day-16';
+import svelteSource from '@repo/svelte/day-16?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Lessons from Amazon™" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day16 slot="react" client:load />
+  <SvelteDay16 slot="svelte" client:load />
+
+## What differs
+
+- **One step, many changes.** A step can change the robot, the gifts, the count and what is left to do. React
+  puts these in `useReducer`, and a plain function makes the whole next state from the one before.
+  In Svelte each is a state of its own, and `takeStep` changes them one after the other.
+- **Asking after a change.** `takeStep` takes a step away and then asks `running`, which is already right.
+  The reducer looks at its own new list of steps, because `running` belongs to the last render.
+- **The program.** React reads it from the form when it is sent. Svelte has it in `program`, through
+  `bind:value`.
+
+The timer is the same in both. An effect starts it when the robot sets off and stops it when there
+are no steps left.
+
+</Comparison>

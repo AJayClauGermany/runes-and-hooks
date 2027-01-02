@@ -238,12 +238,15 @@ Loads `getGifts`. Props: `label`, `stepTime` (150 ms).
 bg-surface-200-800">`: for each of `stacks`, a `rect` 1 by 1, `fill-primary-500`, `opacity` of
   count / 8 at most 1; the wanted gift as a `circle` of radius 0.5, `fill-warning-500`; the robot as a
   `text` 🤖 of `font-size` 1.
-- The wanted gift is the first of the list; `<p>Fetch the gift for {name} at {x}, {y}.</p>`.
-- A form: textarea "Program" ("right 3, down 2"), and submit button "Run". The robot moves one step
-  every `stepTime`, and the form is disabled while it does (`fieldset`). `parseProgram`'s error shows as
-  `<p role="alert">`.
-- If a run ends on the gift, it is fetched: it goes from the hangar, the next is wanted, and "Gifts
-  fetched: {n}" goes up. The robot stays where it is. Button "Back to the start", not while running.
+- The wanted gift is the first of the list; `<p>Fetch the gift for {name} at {x}, {y}.</p>`. With no gift
+  left, the line goes.
+- `<p>Gifts fetched: {n}</p>`.
+- A form around a `fieldset`, `space-y-4`, which is disabled while the robot moves: textarea "Program"
+  (placeholder "right 3, down 2"), `parseProgram`'s error as `<p role="alert">`, and a row, `flex gap-2`, of
+  submit button "Run" and button "Back to the start". The robot moves one step every `stepTime`. The
+  program stays after a run.
+- If a run ends on the gift, it is fetched: it goes from the hangar, the next is wanted, and the count
+  goes up. The robot stays where it is.
 
 ## Day 17: a gift budget
 
