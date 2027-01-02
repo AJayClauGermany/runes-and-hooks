@@ -21,3 +21,4 @@ import './day-19.svelte';
 import './day-20.svelte';
 import './day-21.svelte';
 import './day-22.svelte';
+import './day-23.svelte';
