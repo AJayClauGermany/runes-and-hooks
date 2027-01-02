@@ -1,0 +1,31 @@
+---
+summary: A quiz that goes through four states and starts again with new questions.
+---
+
+import { Day18 } from '@repo/react/day-18';
+import reactSource from '@repo/react/day-18?raw';
+import SvelteDay18 from '@repo/svelte/day-18';
+import svelteSource from '@repo/svelte/day-18?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Santa's Quiz" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day18 slot="react" client:load />
+  <SvelteDay18 slot="svelte" client:load />
+
+## What differs
+
+- **Starting again.** React gives `Quiz` a new `key`, and so a new component: the score, the place and the
+  questions all begin afresh, and the effect loads again. In Svelte, `play` sets the score and the
+  place back to 0 and puts a new promise in `loading`.
+- **Which state it is in.** React leaves `Quiz` early with a `return` for an error, for loading and for the
+  result. In Svelte, `{#await}` and `{#if}` show in the markup which part belongs to which.
+- **Knowing the chosen answer.** Both compare it with each answer. Plain `$state` would keep a proxy of it,
+  which is not the same object, so Svelte uses `$state.raw` here. React does not wrap state.
+
+The colour of each answer, the message and the text of the last button follow from the choice in
+both.
+
+</Comparison>

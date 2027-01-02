@@ -266,7 +266,7 @@ Props: `label`, `initialBudget` (100).
 
 Loads `getQuestions`. Props: `label`.
 
-- "Question {i} of {n}" and "Score: {n}"; the question, `h3.h5`; a `grid gap-2` of the answers, `btn
+- `<p>Question {i} of {n}</p>` and `<p>Score: {n}</p>` in a row, `flex justify-between`; the question, `h3.h5`; a `grid gap-2` of the answers, `btn
 preset-tonal whitespace-normal`.
 - After an answer, all are disabled; the right one is `preset-filled-success-500`, and a wrong choice
   `preset-filled-error-500`. `<p role="status">` says "Right!" or "Wrong: it is {answer}." Then a button
