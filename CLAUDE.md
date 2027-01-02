@@ -6,6 +6,7 @@ React 19 and Svelte 5 compared as they were at the end of 2024. Read `README.md`
   today's. A later API or pattern makes the comparison wrong even where it works.
 - **Never install `@latest` or a bare name.** Take the minor that was current on 2024-12-31, at its
   last patch, and add it to the catalog in `pnpm-workspace.yaml`; packages refer to it as `catalog:`.
+  Next.js and Nuxt are the exception, for security: the last release of Next.js 15 and of Nuxt 3.
 - Tailwind is version 3 (`tailwind.config.ts`, `@tailwind` directives).
 - React: function components, no `forwardRef`, no manual `useMemo` or `useCallback` (React Compiler
   is on).

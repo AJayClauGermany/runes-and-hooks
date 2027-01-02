@@ -3,6 +3,7 @@ packages:
   - packages/*
 
 # Every version is the minor that was current at the end of 2024, at its last patch.
+# The exception is Next.js and Nuxt, at the last release of their 2024 major, for security fixes.
 # Moving the project to a newer stack starts here.
 catalog:
   # React
@@ -12,8 +13,8 @@ catalog:
   '@types/react-dom': 19.0.6
   babel-plugin-react-compiler: 19.0.0-beta-55955c9-20241229
   eslint-plugin-react-compiler: 19.0.0-beta-55955c9-20241229
-  next: 15.1.12
-  eslint-config-next: 15.1.12
+  next: 15.5.31
+  eslint-config-next: 15.5.31
   '@r2wc/react-to-web-component': 2.0.4
 
   # Svelte
@@ -32,16 +33,11 @@ catalog:
   '@astrojs/tailwind': 5.1.5
 
   # Nuxt
-  nuxt: 3.15.4
-  '@nuxt/rspack-builder': 3.15.4
+  nuxt: 3.21.11
+  '@nuxt/rspack-builder': 3.21.11
   '@nuxtjs/tailwindcss': 6.12.2
-  '@rspack/core': 1.2.2
-  vue: 3.5.13
-  vue-tsc: 2.1.10
-  # Nuxt asks for these with a caret, which now reaches Nuxt 4's versions.
-  '@nuxt/cli': 3.21.1
-  nitropack: 2.10.4
-  '@rollup/plugin-replace': 6.0.2
+  vue: 3.5.48
+  vue-tsc: 2.2.12
 
   # Styling. Skeleton v3 was in pre-release: these three came out together on 2024-12-18.
   '@skeletonlabs/skeleton': 3.0.0-next.10
