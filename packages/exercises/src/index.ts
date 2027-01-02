@@ -35,7 +35,7 @@ const titles = [
   "Santa's Magical Tracker",
 ];
 
-const ready = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+const ready = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 
 /** Svelte Society's Advent of Svelte 2023, after a day 0 that only proves the setup. */
 export const source = 'https://advent.sveltesociety.dev/2023';

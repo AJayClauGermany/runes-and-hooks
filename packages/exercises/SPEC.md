@@ -173,16 +173,17 @@ Loads `getNames`. Props: `label`.
 Props: `label`.
 
 - `pictures`, as a row of buttons ("Add decoration {n}", `btn-icon preset-tonal size-12`), each with its
-  image (`alt=""`). Each adds that one in the middle of the card.
+  image (`alt=""`). Each adds that one in the middle of the card. Every image here is
+  `size-full object-contain`.
 - Controls: text input "Message" ("Merry Christmas!"), select "Font" (`fonts`), range "Size" (16 to 64,
   starts at 32), `<input type="color">` "Colour" (starts at `#b91c1c`).
 - The card: `<div role="group" aria-label="Christmas card" class="relative aspect-[3/2] touch-none
 overflow-hidden rounded bg-white">`. The message is centred (`absolute inset-0 grid place-items-center
-text-center pointer-events-none`), in the chosen font, size and colour.
+text-center pointer-events-none`, a `p`), in the chosen font, size and colour.
 - Each decoration is a `button` named "Decoration {n}", `absolute size-16 -translate-x-1/2
 -translate-y-1/2 cursor-grab`, placed by `left` and `top` percentages. It follows the pointer
-  (pointer capture), moves with the arrow keys (`nudge`), and goes with Delete or Backspace. The image
-  is not draggable itself.
+  (pointer capture), moves with the arrow keys (`nudge`), and goes with Delete or Backspace, and
+  none of these keys does anything else to the page. The image is not draggable itself.
 - Button "Clear the card", disabled with no decorations.
 
 ## Day 13: planning every delivery
