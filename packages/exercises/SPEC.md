@@ -223,9 +223,9 @@ Uses day 14's `Snowfall`. Props: `label`.
 - Controls in `grid gap-4 sm:grid-cols-2`: selects "Scene" (`scenes`) and "Sky" (`skies`), colour
   "Base" (`#7c2d12`), text "Inscription" ("Merry Christmas"), range "Snowflakes: {n}" (0 to 200, 60),
   range "Speed: {n}×" (as in day 14), and a file input "Your own background" (`accept="image/*"`).
-- The globe: `<div role="img" aria-label="Snow globe with a {scene}">`, in it a circle (`relative mx-auto
+- The globe: `<div role="img" aria-label="Snow globe with a {scene, in lower case}">`, in it a circle (`relative mx-auto
 size-64 overflow-hidden rounded-full border-4 border-white/50 bg-cover bg-center`) with the sky as its
-  background colour or the chosen file as its background image, the scene's emoji at the bottom
+  background colour and the chosen file, if any, as its background image, the scene's emoji at the bottom
   (`absolute inset-x-0 bottom-4 text-center text-8xl`), and the snow. Under it the base, `mx-auto -mt-6
 w-56 rounded-lg p-4 text-center text-white relative`, with the inscription.
 - With a file chosen, a button "Remove background".
