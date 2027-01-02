@@ -295,7 +295,7 @@ Loads `getJokes`. Props: `label`.
 - Button "Pull a cracker" (main). It shows a joke other than the one before: the question
   (`text-xl`), and the punchline after a press on "Why?" (button), or at once if there is no question.
 - "Read it aloud" (`speechSynthesis`), only in browsers that have it, reads what is showing. A new joke
-  stops the voice.
+  stops the voice. "Why?" and "Read it aloud" are in a row, `flex gap-2`, below the joke.
 
 ## Day 21: the weather
 

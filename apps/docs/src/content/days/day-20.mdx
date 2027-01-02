@@ -1,0 +1,31 @@
+---
+summary: Jokes in two parts, and a voice that must stop when the next one comes.
+---
+
+import { Day20 } from '@repo/react/day-20';
+import reactSource from '@repo/react/day-20?raw';
+import SvelteDay20 from '@repo/svelte/day-20';
+import svelteSource from '@repo/svelte/day-20?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Jingle Jokes" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day20 slot="react" client:load />
+  <SvelteDay20 slot="svelte" client:load />
+
+## What differs
+
+- **A new joke.** In React each joke is a `Joke` with its own `key`. The punchline is hidden again, and the
+  old joke takes its voice with it when it goes: that is the function its effect returns. In Svelte,
+  `pull` does this itself. It stops the voice, picks a joke and sets `asked` to false.
+- **When the component goes away.** For React that is the same case, as the joke goes too. Svelte stops the
+  voice in the function that `onMount` returns.
+- **A browser with a voice.** The server cannot know if there is one. Svelte finds out in `onMount`. React
+  asks while it renders `Joke`, which is safe here because there is no joke until a button is pressed.
+
+The joke is only stored as its place in the list. Its question and its punchline follow from that in
+both.
+
+</Comparison>
