@@ -17,7 +17,7 @@ export const fonts = [
   { name: 'Sans', family: 'system-ui, sans-serif' },
 ] as const;
 
-export const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
+const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
 
 /** Where a pointer is on the card, as percentages. */
 export const positionOn = (card: DOMRect, clientX: number, clientY: number) => ({

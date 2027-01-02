@@ -1,7 +1,7 @@
 import { hash, seeded } from './data';
 
 export interface Snowflake {
-  /** One arm, pointing up from the origin, as an SVG path. Draw it `arms` times around. */
+  /** One arm, pointing up from the origin, as an SVG path. Draw it once for each of `rotations`. */
   arm: string;
   /** In degrees. */
   rotations: number[];
