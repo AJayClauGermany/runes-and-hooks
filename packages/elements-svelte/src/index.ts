@@ -16,3 +16,4 @@ import './day-14.svelte';
 import './day-15.svelte';
 import './day-16.svelte';
 import './day-17.svelte';
+import './day-18.svelte';
