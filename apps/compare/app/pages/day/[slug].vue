@@ -9,9 +9,9 @@ if (!exercise) throw createError({ statusCode: 404, statusMessage: 'Not found', 
 <template>
   <div class="space-y-6">
     <h1 class="h2">{{ exercise.title }}</h1>
-    <div class="grid gap-6 md:grid-cols-2">
-      <component :is="`react-${exercise.slug}`" />
-      <component :is="`svelte-${exercise.slug}`" />
+    <div class="grid gap-6 lg:grid-cols-2">
+      <component :is="`react-${exercise.slug}`" class="min-w-0" />
+      <component :is="`svelte-${exercise.slug}`" class="min-w-0" />
     </div>
   </div>
 </template>
