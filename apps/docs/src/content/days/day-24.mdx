@@ -1,0 +1,32 @@
+---
+summary: A map from a library that knows neither framework, and a flight of a day in half a minute.
+---
+
+import { Day24 } from '@repo/react/day-24';
+import reactSource from '@repo/react/day-24?raw';
+import SvelteDay24 from '@repo/svelte/day-24';
+import svelteSource from '@repo/svelte/day-24?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Santa's Magical Tracker" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day24 slot="react" client:load />
+  <SvelteDay24 slot="svelte" client:load />
+
+## What differs
+
+- **Giving an element to a library.** Leaflet wants an element and then draws by itself. Svelte has actions for
+  this: `use:showMap` runs when the element is there, and its `destroy` when the element goes. React
+  has a `ref` to the element and an effect that makes the map and removes it.
+- **Telling the library what has changed.** Both use one effect for Santa and one for his route. React's
+  need what the first effect made, so that is kept in state. In Svelte they are inside the action and
+  simply use its variables.
+- **Parts.** In React the map is a component, which gets the place and the route as props. In Svelte all is
+  in one component, and the action reads what it needs.
+
+Loading is the same idea in both: Leaflet needs a browser, so it is imported together with the
+flight, after the page has started. The falling snow is the component of [day 14](/day/day-14).
+
+</Comparison>

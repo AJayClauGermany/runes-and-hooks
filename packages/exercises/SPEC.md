@@ -343,13 +343,19 @@ Props: `label`, `interval`, `sendDelay` (600, passed to `sendPost`).
 Loads `getFlight`, and replays it from `takeoff` to `landing`. Props: `label`, `interval` (100 ms between
 updates).
 
-- The map is [Leaflet](https://leafletjs.com) 1.9.4, `relative isolate h-80 rounded`, without a wrapper library.
+- The map is [Leaflet](https://leafletjs.com) 1.9.4, `h-80 rounded`, in a `relative isolate`,
+  without a wrapper library.
   Leaflet touches `window` when it is imported, so import it on mount. Its CSS comes from
-  `leaflet/dist/leaflet.css`. Tiles: `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, with "©
-  OpenStreetMap contributors" as attribution, zoom 2 to begin with. One `divIcon` marker with 🎅 at
-  `sleighAt(…).location`, and a `polyline` through the stops so far.
-- "{clock}" from `formatClock`; "In {city}, {region}" or "On the way to {city}, {region}"; "Presents
-  delivered: {n}", from the last stop.
-- Buttons "Pause" or "Play" ("Replay" at the end), and a select "Speed" with `speeds` ("{n}× faster" is
-  wrong: write "{n} minutes a second"), starting at 60. A range "Time" moves the clock.
-- Day 14's `Snowfall` (`count` 30) falls over the map, above its tiles, and does not catch the pointer.
+  `leaflet/dist/leaflet.css`. Tiles and their attribution: `tiles`. One `divIcon` marker with 🎅 at
+  `sleighAt(…).location`, and a `polyline` of `linesThrough` the stops so far. Neither can be clicked
+  or focused.
+- The map starts on Santa, at zoom 2, and follows him: `panInside` with a padding of 40 and no animation,
+  each time he moves, so that the map only moves when he would leave it. While it is paused it can be
+  dragged anywhere. No `worldCopyJump`: near the 180° meridian, a small drag would jump to the other side
+  of the world and lose him.
+- In this order: the map; "{clock}" from `formatClock`, as an `output`, and the button "Pause" or "Play"
+  ("Replay" at the end) in a row as on day 5; "In {city}, {region}" or "On the way to {city}, {region}";
+  "Presents delivered: {n}", from the last stop; a range "Time", in steps of a minute, which moves the
+  clock; and a select "Speed" with `speeds` ("{n} minutes a second"), starting at 60.
+- Day 14's `Snowfall` (`count` 30) falls over the map in a `pointer-events-none absolute inset-0 z-[500]`:
+  above Santa, and below the map's buttons and its attribution, which stay clear.

@@ -62,5 +62,33 @@ export function sleighAt(flight: readonly Destination[], time: number): Sleigh |
   };
 }
 
+/**
+ * The way through the stops, as lines for a map that ends at the 180° meridian. Where the flight crosses
+ * it, one line goes on past the edge, and the next comes in from beyond the other edge. A single line
+ * would go back across the whole map.
+ */
+export function linesThrough(stops: readonly Destination[]) {
+  const lines: Location[][] = [];
+  let before: Location | undefined;
+  for (const { location } of stops) {
+    const shift = before ? 360 * Math.round((before.lng - location.lng) / 360) : 0;
+    if (before && shift) {
+      lines.at(-1)?.push({ lat: location.lat, lng: location.lng + shift });
+      lines.push([{ lat: before.lat, lng: before.lng - shift }]);
+    }
+    if (!before) lines.push([]);
+    lines.at(-1)?.push(location);
+    before = location;
+  }
+  return lines;
+}
+
+/** OpenStreetMap asks for this line, with the link, on every map. */
+export const tiles = {
+  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution:
+    '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+};
+
 const clock = new Intl.DateTimeFormat('en-GB', { timeStyle: 'short', timeZone: 'UTC' });
 export const formatClock = (time: number) => `${clock.format(time)} UTC`;
