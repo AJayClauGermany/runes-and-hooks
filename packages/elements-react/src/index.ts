@@ -18,3 +18,4 @@ import './day-16';
 import './day-17';
 import './day-18';
 import './day-19';
+import './day-20';
