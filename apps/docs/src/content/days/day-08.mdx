@@ -1,0 +1,32 @@
+---
+summary: A game with a shuffle, two timers and a best score that the browser remembers.
+---
+
+import { Day08 } from '@repo/react/day-08';
+import reactSource from '@repo/react/day-08?raw';
+import SvelteDay08 from '@repo/svelte/day-08';
+import svelteSource from '@repo/svelte/day-08?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Santa's Mysterious Deck of Doubles" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day08 slot="react" client:load />
+  <SvelteDay08 slot="svelte" client:load />
+
+## What differs
+
+- **One state or several.** A second card changes the open cards, the pairs found and the moves. React
+  keeps these in one object, and `openCard` is a plain function from one game to the next. Svelte
+  keeps them apart, and `turn` changes them one after the other.
+- **Reading a value just after it changes.** In Svelte, `won` is right as soon as the last pair is added,
+  so `turn` can ask it. In React, `finished` belongs to the render that is over, so `handleOpen` looks
+  at the next game itself before it saves the score.
+- **Sets.** The pairs found are a `SvelteSet`, because `$state` does not follow what changes inside a
+  built-in `Set`. In React the kind of list matters less: any change is a new one.
+
+Both use an effect for each timer, and both keep the clock in step with `Date.now()`. Both also have
+to wait for the browser before they shuffle, or its cards would not be the server's.
+
+</Comparison>
