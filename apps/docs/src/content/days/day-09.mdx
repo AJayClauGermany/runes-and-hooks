@@ -1,0 +1,31 @@
+---
+summary: A clock that the server cannot know, and ticks that do not drift.
+---
+
+import { Day09 } from '@repo/react/day-09';
+import reactSource from '@repo/react/day-09?raw';
+import SvelteDay09 from '@repo/svelte/day-09';
+import svelteSource from '@repo/svelte/day-09?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Santa's Final Countdown" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day09 slot="react" client:load />
+  <SvelteDay09 slot="svelte" client:load />
+
+## What differs
+
+- **What is state.** In Svelte the state is the clock, `now`, and the parts of the countdown are derived
+  from it. In React the state is the parts, already worked out. The effect that reads the clock sets
+  them, because a render must not read the clock itself.
+- **A new target.** React's effect has `[target]`, so it starts again for a new one. In Svelte, `onMount`
+  runs once, and a new `target` still counts, because `end` is derived from it.
+- **Before the browser.** Both show dashes on the server, in their own way. React starts with four unknown
+  parts. Svelte starts with no `now`, and the markup asks for it.
+
+The tick is the same in both. It reads the clock and waits for the next whole second, so a late one
+does no harm, and the two change together.
+
+</Comparison>
