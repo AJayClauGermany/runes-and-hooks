@@ -28,7 +28,8 @@ own words.
   `<label class="label"><span class="label-text">Name</span><input class="input" /></label>`.
 - A day that loads data shows `<p role="status">Loading…</p>` first, and
   `<p role="alert">Could not load the data.</p>` if it fails. Load on mount, in the browser, and abort
-  when the component goes away.
+  when the component goes away. Either message stands in place of everything below the heading.
+- Say "1 present", not "1 presents".
 - The component is rendered on a server first. The first render must not read the clock, `Math.random`,
   `localStorage` or any other browser API, and must be the same in both places.
 - Stop every timer, request, sound, object URL and listener when the component goes away.
@@ -38,7 +39,7 @@ own words.
 
 Loads `getChildren`. Props: `label`.
 
-- A form, `flex flex-wrap items-end gap-2`: text input "Name" (required), number input "Tally"
+- A form, `flex flex-wrap items-end gap-2`, its labels `label flex-1`: text input "Name" (required), number input "Tally"
   (required, starts at 0), submit button "Add". Adding puts the child at the top, trims the name,
   ignores a blank one, and clears the form.
 - `Show`: a `<select class="select">` in a label, with the options All, Naughty and Nice.
@@ -104,7 +105,7 @@ Props: `label`.
 
 - `<p class="text-center text-5xl"><output>{bpm}</output></p>`, "–" until there are two taps, and a
   line below: "Close to {title} ({bpm})" from `closestSong`, or "Tap along to a song".
-- Buttons, centred: "Tap" (main, `btn-lg`), which registers on `pointerdown` so as not to lag, and by
+- Buttons, centred: "Tap" (main, `btn-lg touch-manipulation`), which registers on `pointerdown` so as not to lag, and by
   keyboard too, but never twice for one press; "Reset", disabled with no taps.
 - `songs` as a `ul` of title and bpm.
 
