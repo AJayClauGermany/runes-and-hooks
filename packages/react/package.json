@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./*": "./src/*/index.tsx"
+    "./*": "./src/*/index.tsx",
+    "./*.tsx": "./src/*.tsx"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

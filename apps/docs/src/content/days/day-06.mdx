@@ -14,7 +14,6 @@ The idea is the challenge "Misteltoe Metronome" from
 <Comparison {...{ reactSource, svelteSource }}>
   <Day06 slot="react" client:load />
   <SvelteDay06 slot="svelte" client:load />
-</Comparison>
 
 ## What differs
 
@@ -27,5 +26,7 @@ The idea is the challenge "Misteltoe Metronome" from
 - **Values that follow.** `bpm` and the closest song are plain constants in React, because the function
   runs again for each tap. In Svelte the script runs once, so they need `$derived`.
 
-This is where the two come closest. The three handlers do the same things in the same order, and both
+Here the two come very close. The three handlers do the same things in the same order, and both
 need the same care so that one press is not counted twice.
+
+</Comparison>
