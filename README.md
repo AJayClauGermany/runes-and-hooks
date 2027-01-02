@@ -6,7 +6,8 @@ idiomatically in both, with the tools of the time.
 
 The exercises are the 24 challenges of Svelte Society's
 [Advent of Svelte 2023](https://advent.sveltesociety.dev/2023). Day 0 is ours, and only proves that
-everything is wired up. **Days 1 to 24 are not started.**
+everything is wired up. The other days are added one by one: `ready` in
+`packages/exercises/src/index.ts` says which are done.
 
 ## Run it
 

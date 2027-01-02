@@ -1,0 +1,34 @@
+---
+summary: A list from a server, a filter, a form that adds to the list, and buttons that change a row.
+---
+
+import { Day01 } from '@repo/react/day-01';
+import reactSource from '@repo/react/day-01?raw';
+import SvelteDay01 from '@repo/svelte/day-01';
+import svelteSource from '@repo/svelte/day-01?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Naughty or Nice" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day01 slot="react" client:load />
+  <SvelteDay01 slot="svelte" client:load />
+</Comparison>
+
+## What differs
+
+- **Changing a row.** In Svelte, `$state` is deep: `child.tally++` changes the object, and Svelte
+  updates what reads it. React state is replaced, never changed, so `changeTally` builds a new list
+  with a new object for that child, and the row asks for it through a callback.
+- **The form.** React 19 lets a form have a function as its `action`. The inputs hold their own values,
+  the function reads them as `FormData`, and React clears the form afterwards. Svelte binds each input
+  to state, so the tally is already a number, but the code clears the form and stops the browser from
+  sending it.
+- **Waiting for the data.** Svelte has markup for a promise: `{#await}` has one block each for
+  waiting, done and failed. It needs a promise from the start, so the code begins with one that never
+  settles, which the server also renders. React keeps a `status` in state and sets it by hand.
+
+The rest is the same idea in both: the filtered list and the count are worked out from the list, and
+never stored. Svelte marks them with `$derived`. React works them out in each render, and React
+Compiler decides what to keep.
