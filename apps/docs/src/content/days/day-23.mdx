@@ -1,0 +1,33 @@
+---
+summary: A post that shows before the server has answered, and goes again if the server refuses it.
+---
+
+import { Day23 } from '@repo/react/day-23';
+import reactSource from '@repo/react/day-23?raw';
+import SvelteDay23 from '@repo/svelte/day-23';
+import svelteSource from '@repo/svelte/day-23?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "ElfNet Social" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day23 slot="react" client:load />
+  <SvelteDay23 slot="svelte" client:load />
+
+## What differs
+
+- **A post on its way.** React 19 has `useOptimistic` for this. The draft lies on top of the real posts while the
+  request runs, and React takes it away at the end, whatever the answer was. In Svelte the post goes
+  into the list itself. `submit` changes that object when the answer comes, or takes it out.
+- **What you can see of that.** If an elf posts while yours is being sent, React keeps yours at the top, and
+  Svelte puts the newer one above it.
+- **A like.** In Svelte, `liked` and `likes` are fields of the post, and `like` changes them in place. In React
+  each `Post` component has its own `isLiked`, and the posts stay as they came.
+- **The form.** React clears a form after its `action`. That would also take the next text, or the one that
+  came back, so React uses `onSubmit` here, as Svelte always does.
+
+The replay is the same in both: a timer lets in one post at a time, and stops when there are none
+left.
+
+</Comparison>
