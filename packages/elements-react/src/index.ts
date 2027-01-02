@@ -16,3 +16,4 @@ import './day-14';
 import './day-15';
 import './day-16';
 import './day-17';
+import './day-18';
