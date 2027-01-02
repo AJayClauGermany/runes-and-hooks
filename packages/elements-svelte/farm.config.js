@@ -6,6 +6,17 @@ import config from './svelte.config.js';
 /** By default Farm keeps Vite plugins away from node_modules, where Skeleton's components are. */
 const withDependencies = (vitePlugin) => () => ({ vitePlugin, filters: ['\\.svelte(\\.js)?$'] });
 
+/** Farm gives `import()` of a CommonJS module no `default`, which every other bundler here does. */
+const leafletDefault = () => ({
+  vitePlugin: {
+    name: 'leaflet-default',
+    transform(code, id) {
+      if (id.endsWith('leaflet-src.js')) return `${code}\nexports.default = exports;`;
+    },
+  },
+  filters: ['leaflet-src\\.js$'],
+});
+
 export default defineConfig({
   compilation: {
     input: { index: './src/index.ts' },
@@ -16,6 +27,7 @@ export default defineConfig({
     persistentCache: false,
   },
   vitePlugins: [
+    leafletDefault,
     // Farm reads only the file types it knows, where Vite and Rolldown read any.
     withDependencies({
       name: 'read-svelte-files',

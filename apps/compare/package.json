@@ -16,6 +16,7 @@
     "@repo/elements-react": "workspace:*",
     "@repo/elements-svelte": "workspace:*",
     "@repo/exercises": "workspace:*",
+    "leaflet": "catalog:",
     "nuxt": "catalog:",
     "vue": "catalog:"
   },
