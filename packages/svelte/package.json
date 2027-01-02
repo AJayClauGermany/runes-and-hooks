@@ -13,19 +13,21 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@skeletonlabs/skeleton-svelte": "catalog:"
+    "@repo/exercises": "workspace:*",
+    "@skeletonlabs/skeleton-svelte": "catalog:",
+    "leaflet": "catalog:"
   },
   "peerDependencies": {
     "svelte": "catalog:"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
-    "@repo/exercises": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@testing-library/dom": "catalog:",
     "@testing-library/svelte": "catalog:",
     "@testing-library/user-event": "catalog:",
+    "@types/leaflet": "catalog:",
     "eslint": "catalog:",
     "jsdom": "catalog:",
     "svelte": "catalog:",
