@@ -16,6 +16,7 @@ import Day13 from './day-13/index.svelte';
 import Day14 from './day-14/index.svelte';
 import Day15 from './day-15/index.svelte';
 import Day16 from './day-16/index.svelte';
+import Day17 from './day-17/index.svelte';
 
 export const days: Record<string, Component> = {
   'day-00': Day00,
@@ -35,4 +36,5 @@ export const days: Record<string, Component> = {
   'day-14': Day14,
   'day-15': Day15,
   'day-16': Day16,
+  'day-17': Day17,
 };

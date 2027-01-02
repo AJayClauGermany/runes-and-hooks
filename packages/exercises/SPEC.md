@@ -252,12 +252,15 @@ bg-surface-200-800">`: for each of `stacks`, a `rect` 1 by 1, `fill-primary-500`
 
 Props: `label`, `initialBudget` (100).
 
-- Number input "Budget" (at least 0, steps of 0.01).
+- Number input "Budget" (at least 0, steps of 0.01). It can be empty while another number is typed; until
+  then the budget is 0, and any spending is 100% of that.
 - A form: "Gift" and "Cost" (more than 0, steps of 0.01), both required, and submit button "Add".
+  A blank name adds nothing and clears the form.
 - `<dl class="grid grid-cols-2 gap-4">`: Spent, Left (`formatMoney`; `text-error-500` below zero), then a
   `Progress` from Skeleton with the percentage spent, at most 100.
 - Over budget: `<p role="alert" class="text-error-500">Over budget by {money}</p>`.
-- A `ul` of purchases, each with name, cost and a button "✕" named "Remove {name}". Empty: "No gifts yet."
+- A `ul` of purchases, each with name, cost and a button "✕" named "Remove {name}". Empty:
+  `<p>No gifts yet.</p>` in its place.
 
 ## Day 18: a quiz
 
