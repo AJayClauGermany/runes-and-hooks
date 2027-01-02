@@ -41,7 +41,7 @@ export function beeps(morse: string) {
 
 const dot = 0.08;
 
-/** Plays the code aloud. Returns what stops it early; `onEnd` is then not called. */
+/** Plays the code aloud. Returns what stops it, at any moment; `onEnd` is then not called. */
 export function playMorse(morse: string, onEnd: () => void) {
   const context = new AudioContext();
   const oscillator = context.createOscillator();
@@ -56,15 +56,19 @@ export function playMorse(morse: string, onEnd: () => void) {
     gain.gain.setTargetAtTime(0.3, begin + start * dot, 0.004);
     gain.gain.setTargetAtTime(0, begin + (start + length) * dot, 0.004);
   }
-  oscillator.onended = () => {
+  // Closing twice is an error, and `state` still says "running" while the first is under way.
+  let stopped = false;
+  function stop() {
+    if (stopped) return;
+    stopped = true;
+    oscillator.onended = null;
     void context.close();
+  }
+  oscillator.onended = () => {
+    stop();
     onEnd();
   };
   oscillator.start();
   oscillator.stop(begin + (last ? last.start + last.length + 1 : 0) * dot);
-  return () => {
-    if (context.state === 'closed') return;
-    oscillator.onended = null;
-    void context.close();
-  };
+  return stop;
 }

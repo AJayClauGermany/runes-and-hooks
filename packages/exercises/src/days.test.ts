@@ -1,11 +1,11 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { dataUrl, seeded, shuffle } from './data';
 import { moodFor } from './day-02';
 import { totalWeight } from './day-03';
 import { average, chartPoints } from './day-04';
 import { formatMinute, summarise, tasksBy, type Task } from './day-05';
 import { addTap, beatsPerMinute } from './day-06';
-import { beeps, toMorse } from './day-07';
+import { beeps, playMorse, toMorse } from './day-07';
 import { deal, isBetter } from './day-08';
 import { nextChristmas, timeUntil } from './day-09';
 import { elfName } from './day-11';
@@ -17,6 +17,10 @@ import { layLights } from './day-19';
 import { pickOther, splitJoke } from './day-20';
 import { snowflake, snowflakeFileName } from './day-22';
 import { landing, sleighAt, type Destination } from './day-24';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 test('data: addresses and shuffling', () => {
   expect(dataUrl(23)).toBe('https://advent.sveltesociety.dev/data/2023/day-twenty-three.json');
@@ -71,6 +75,41 @@ test('day 7: Morse code and its timing', () => {
     { start: 8, length: 1 },
     { start: 16, length: 1 },
   ]);
+});
+
+test('day 7: the sound stops once, however often it is asked to', () => {
+  const close = vi.fn(async () => {});
+  const oscillator = {
+    frequency: {},
+    connect: (node: unknown) => node,
+    start() {},
+    stop() {},
+    onended: null as (() => void) | null,
+  };
+  const gain = { gain: { setTargetAtTime() {} }, connect() {} };
+  const context = {
+    currentTime: 0,
+    close,
+    createOscillator: () => oscillator,
+    createGain: () => gain,
+  };
+  vi.stubGlobal('AudioContext', function () {
+    return context;
+  });
+  const onEnd = vi.fn();
+
+  const stopEarly = playMorse('.-', onEnd);
+  stopEarly();
+  stopEarly();
+  expect(close).toHaveBeenCalledTimes(1);
+  expect(oscillator.onended).toBeNull();
+  expect(onEnd).not.toHaveBeenCalled();
+
+  const stopLate = playMorse('.-', onEnd);
+  oscillator.onended!();
+  stopLate();
+  expect(close).toHaveBeenCalledTimes(2);
+  expect(onEnd).toHaveBeenCalledTimes(1);
 });
 
 test('day 8: pairs, and the better score', () => {
