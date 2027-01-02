@@ -12,3 +12,4 @@ import './day-10.svelte';
 import './day-11.svelte';
 import './day-12.svelte';
 import './day-13.svelte';
+import './day-14.svelte';
