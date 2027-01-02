@@ -163,8 +163,8 @@ border-surface-500/30 p-4">` with the text "A website, minding its own business.
 
 Loads `getNames`. Props: `label`.
 
-- A form: input "Human name" (required) and submit button "Get my elf name". The result changes on
-  submit, not while typing.
+- A form, laid out as on day 1: input "Human name" (required) and submit button "Get my elf name". The
+  result changes on submit, not while typing. The name stays in the input, and a blank one is ignored.
 - `<p class="text-center">{human}, your elf name is <strong class="block text-3xl">{elf}</strong></p>`,
   popping in for each new name. Nothing before the first.
 
