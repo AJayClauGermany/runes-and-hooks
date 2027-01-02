@@ -319,7 +319,7 @@ Props: `label`, `initialName` ("Svelte Bot").
 aria-label="Snowflake for {name}" xmlns="http://www.w3.org/2000/svg" class="mx-auto size-64">` with one
   `path` for each of `rotations`, `fill="none"`, `stroke-width="4"`, `stroke-linecap="round"`, and
   `hsl({hue} 70% 60%)` as `stroke`. With a blank name: "Type a name." instead.
-- Button "Download SVG" (`downloadSvg`, `snowflakeFileName`).
+- Button "Download SVG" (main; `downloadSvg`, `snowflakeFileName`), disabled while the name is blank.
 
 ## Day 23: the elves' network
 

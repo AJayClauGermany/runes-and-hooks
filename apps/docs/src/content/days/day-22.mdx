@@ -1,0 +1,29 @@
+---
+summary: A drawing that follows a name, and an element from the page that becomes a file.
+---
+
+import { Day22 } from '@repo/react/day-22';
+import reactSource from '@repo/react/day-22?raw';
+import SvelteDay22 from '@repo/svelte/day-22';
+import svelteSource from '@repo/svelte/day-22?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Snowflake Silhouettes" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day22 slot="react" client:load />
+  <SvelteDay22 slot="svelte" client:load />
+
+## What differs
+
+- **Getting hold of the element.** The file is made from the `svg` on the page. React has a `ref` for that,
+  and the element is in `svgRef.current`. In Svelte, `bind:this` puts it in the variable `svg`. Both are
+  empty while there is no name, as there is no drawing then.
+- **SVG in the markup.** In Svelte it is written as in a file: `stroke-width`. React wants `strokeWidth`,
+  and also `className` for `class`.
+
+There is little else to tell apart. The drawing is not stored anywhere: it follows from the name, in a
+render or in a `$derived`.
+
+</Comparison>
