@@ -1,17 +1,30 @@
 ---
 import { exercises, source } from '@repo/exercises';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+
+const notes = new Map((await getCollection('days')).map(({ id, data }) => [id, data.summary]));
 ---
 
 <Base title="Runes and hooks">
-  <p>
+  <p class="max-w-prose">
     The <a href={source} class="anchor">Advent of Svelte 2023</a> challenges, written in Svelte 5 and
-    in React 19, to see how close the two are.
+    in React 19, to see how close the two are. Each page has both versions, what differs, and the source.
   </p>
-  <ol class="space-y-2">
+  <p class="max-w-prose">
+    State, effects and timers look much alike, and <a href="/day/day-06" class="anchor">day 6</a> is
+    almost the same code twice. The clearest differences are that Svelte changes its state in place where
+    React makes a new one (<a href="/day/day-01" class="anchor">day 1</a>), and what each brings of
+    its own: in Svelte bindings (<a href="/day/day-03" class="anchor">day 3</a>) and transitions (<a
+      href="/day/day-02"
+      class="anchor">day 2</a
+    >), in React values that may lag behind the page (<a href="/day/day-13" class="anchor">day 13</a
+    >) or run ahead of the server (<a href="/day/day-23" class="anchor">day 23</a>).
+  </p>
+  <ol class="space-y-4 lg:columns-2 lg:gap-8">
     {
       exercises.map(({ slug, day, title, ready }) => (
-        <li class:list={{ 'opacity-50': !ready }}>
+        <li class:list={['break-inside-avoid', { 'opacity-50': !ready }]}>
           {day}.{' '}
           {ready ? (
             <a href={`/day/${slug}`} class="anchor">
@@ -20,6 +33,7 @@ import Base from '../layouts/Base.astro';
           ) : (
             title
           )}
+          <p class="text-sm">{notes.get(slug)}</p>
         </li>
       ))
     }
