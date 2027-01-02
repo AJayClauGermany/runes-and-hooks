@@ -1,0 +1,31 @@
+---
+summary: Checkboxes that build one list, and a total and a warning that follow from it.
+---
+
+import { Day03 } from '@repo/react/day-03';
+import reactSource from '@repo/react/day-03?raw';
+import SvelteDay03 from '@repo/svelte/day-03';
+import svelteSource from '@repo/svelte/day-03?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Jingle Bell Balancer" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day03 slot="react" client:load />
+  <SvelteDay03 slot="svelte" client:load />
+</Comparison>
+
+## What differs
+
+- **Many checkboxes, one list.** Svelte has a binding for this: with `bind:group`, `onSleigh` is the list
+  of the presents that are checked. React has no such shortcut. Each box is told if it is checked, and
+  its `onChange` makes a new `Set` of ids, because React sees only a new set, not a changed one.
+- **Objects and identity.** `bind:group` compares the presents themselves, so the list is in
+  `$state.raw`. Plain `$state` is for data that changes in place, and can hand back a proxy of a
+  present, which is not the same object. React does not wrap state, so it has no such choice to make.
+- **Where the loaded list lives.** In Svelte, `{:then presents}` gives the list to the markup, and no
+  state holds it. In React, the effect has to put it in state to get it into the render.
+
+The sums are the same in both. The weight, the percentage and the warning are never stored: they
+follow from what is checked.
