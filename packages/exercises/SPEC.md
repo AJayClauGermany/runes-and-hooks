@@ -328,11 +328,14 @@ Props: `label`, `interval`, `sendDelay` (600, passed to `sendPost`).
 
 - A form: textarea "What is new at the workshop?" (required) and submit button "Post". The post shows
   at once at the top, at `opacity-50` and with "Sending…" in place of its time, until `sendPost`
-  answers. If it refuses, the post goes, the text comes back, and the error's message shows as an alert.
-  The button is disabled while a post is being sent.
-- A scrolling (`max-h-96`) `ul`, newest first. A post: an `article` with the author (`strong`), the time
-  (`timeOf`), the content, a button "♥ {likes}" named "Like the post by {author}", with `aria-pressed`,
-  which likes and unlikes, and, if it has comments, a `details` with "{n} comments" ("1 comment") and a
+  answers. If it refuses, the post goes, the text comes back before anything typed since, and the error's
+  message shows as an alert, until the next "Post". The button is disabled while a post is being sent.
+  A blank post is not sent, and clears the form.
+- A scrolling `ul`, `max-h-96 space-y-4 overflow-y-auto`, newest first. A post: an `article`,
+  `card preset-tonal space-y-2 p-4`, with the author (`strong`) and the time (`timeOf`) in
+  `<p class="flex justify-between">`; the content, `break-words`; a button "♥ {likes}", `btn btn-sm`, named
+  "Like the post by {author}", with `aria-pressed`, which likes and unlikes, and is
+  `preset-filled-primary-500` when liked and `preset-tonal` if not; and, if it has comments, a `details` with "{n} comments" ("1 comment") and a
   `ul` of them. New posts rise in.
 
 ## Day 24: where Santa is

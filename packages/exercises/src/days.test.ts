@@ -17,10 +17,13 @@ import { percentSpent, totalCost } from './day-17';
 import { layLights } from './day-19';
 import { pickOther, splitJoke } from './day-20';
 import { snowflake, snowflakeFileName } from './day-22';
+import { sendPost, timeOf } from './day-23';
 import { landing, sleighAt, type Destination } from './day-24';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
 });
 
 test('data: addresses and shuffling', () => {
@@ -191,6 +194,20 @@ test('day 22: a name keeps its snowflake', () => {
   expect(snowflake('Ada')).toEqual(snowflake(' ada '));
   expect(snowflake('Ada').arm).not.toBe(snowflake('Bob').arm);
   expect(snowflakeFileName('Ada L.')).toBe('snowflake-ada-l-.svg');
+});
+
+test('day 23: a post has the local time, in the form of the feed', async () => {
+  vi.stubEnv('TZ', 'America/New_York');
+  vi.useFakeTimers({ now: new Date('2024-12-25T02:05:07Z') });
+  const sending = sendPost('Hello', 0);
+  await vi.runAllTimersAsync();
+  const post = await sending;
+  expect(post.timestamp).toBe('2024-12-24T21:05:07');
+  expect(timeOf(post)).toBe('21:05');
+});
+
+test('day 23: a post that is too long is refused', async () => {
+  await expect(sendPost('x'.repeat(141), 0)).rejects.toThrow('140');
 });
 
 test('day 24: Santa flies the short way round', () => {
