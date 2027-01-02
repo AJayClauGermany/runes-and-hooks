@@ -16,7 +16,7 @@ export const average = (readings: readonly number[], period: number) => {
     : 0;
 };
 
-export const chart = { width: 300, height: 100, min: 40, max: 140 };
+const chart = { width: 300, height: 100, min: 40, max: 140 };
 
 /** The `points` of an SVG polyline: the newest reading is at the right edge. */
 export const chartPoints = (readings: readonly number[]) =>
