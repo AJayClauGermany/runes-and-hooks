@@ -1,0 +1,31 @@
+---
+summary: Requests that can be overtaken by the next one, and a location that takes its time.
+---
+
+import { Day21 } from '@repo/react/day-21';
+import reactSource from '@repo/react/day-21?raw';
+import SvelteDay21 from '@repo/svelte/day-21';
+import svelteSource from '@repo/svelte/day-21?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Oh the weather outside is frightful" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day21 slot="react" client:load />
+  <SvelteDay21 slot="svelte" client:load />
+
+## What differs
+
+- **One request at a time.** In React each choice makes a new `WeatherAt` with a new `key`. The old one goes,
+  and its effect aborts its request. In Svelte, `choose` aborts the last request itself and puts a new
+  promise in `weather`, and `{#await}` forgets the old one.
+- **A late location.** The browser can take seconds to say where you are, and by then you may have chosen
+  another place. React numbers the choices in a `ref` and looks if the number is still the last.
+  Svelte looks if the `signal` from before has been aborted.
+- **Parts of the page.** The buttons and the figures are components in React and snippets in Svelte.
+
+Both keep only the chosen place and its weather. The sky and the advice for the sleigh follow from
+those.
+
+</Comparison>
