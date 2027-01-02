@@ -234,6 +234,9 @@ importers:
       '@repo/exercises':
         specifier: workspace:*
         version: link:../../packages/exercises
+      leaflet:
+        specifier: 'catalog:'
+        version: 1.9.4
       nuxt:
         specifier: 'catalog:'
         version: 3.21.11(@farmfe/core@1.6.7(@types/node@26.6.12))(@oxc-project/types@0.143.0)(@rspack/core@1.7.12(@swc/helpers@0.5.24))(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(cac@6.7.14)(commander@14.0.3)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(ioredis@5.11.1)(magicast@0.5.5)(optionator@0.9.4)(rolldown@1.0.0-beta.1(@babel/runtime@7.29.20))(rollup-plugin-visualizer@7.3.0(rolldown@1.0.0-beta.1(@babel/runtime@7.29.20))(rollup@4.71.1))(rollup@4.71.1)(srvx@0.11.22)(terser@5.51.4)(typescript@5.7.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@2.2.12(typescript@5.7.3))(webpack@5.114.5(esbuild@0.28.2)(postcss@8.5.35))(yaml@2.9.1)
