@@ -1,21 +1,48 @@
 ---
 import { Code } from 'astro:components';
+import Notes from './Notes.astro';
 
 interface Props {
   reactSource: string;
   svelteSource: string;
+  /** Sources of the day's other components, by file name. */
+  reactParts?: Record<string, string>;
+  svelteParts?: Record<string, string>;
 }
 
-const { reactSource, svelteSource } = Astro.props;
+const { reactSource, svelteSource, reactParts, svelteParts } = Astro.props;
+
+const columns = [
+  { lang: 'tsx', files: { 'index.tsx': reactSource, ...reactParts } },
+  { lang: 'svelte', files: { 'index.svelte': svelteSource, ...svelteParts } },
+] as const;
 ---
 
 <div class="grid gap-6 lg:grid-cols-2">
-  <div class="min-w-0 space-y-4">
-    <slot name="react" />
-    <Code code={reactSource} lang="tsx" />
-  </div>
-  <div class="min-w-0 space-y-4">
-    <slot name="svelte" />
-    <Code code={svelteSource} lang="svelte" />
-  </div>
+  <div class="min-w-0"><slot name="react" /></div>
+  <div class="min-w-0"><slot name="svelte" /></div>
+</div>
+{
+  Astro.slots.has('default') && (
+    <Notes>
+      <slot />
+    </Notes>
+  )
+}
+<h2 class="h3">The source</h2>
+<div class="grid gap-6 lg:grid-cols-2">
+  {
+    columns.map(({ lang, files }) => (
+      <div class="min-w-0 space-y-6">
+        {Object.entries(files).map(([name, code]) => (
+          <figure class="space-y-2">
+            <figcaption>
+              <code class="code">{name}</code>
+            </figcaption>
+            <Code {code} {lang} />
+          </figure>
+        ))}
+      </div>
+    ))
+  }
 </div>

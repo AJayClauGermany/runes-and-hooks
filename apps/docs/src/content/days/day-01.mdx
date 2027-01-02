@@ -14,7 +14,6 @@ The idea is the challenge "Naughty or Nice" from
 <Comparison {...{ reactSource, svelteSource }}>
   <Day01 slot="react" client:load />
   <SvelteDay01 slot="svelte" client:load />
-</Comparison>
 
 ## What differs
 
@@ -32,3 +31,5 @@ The idea is the challenge "Naughty or Nice" from
 The rest is the same idea in both: the filtered list and the count are worked out from the list, and
 never stored. Svelte marks them with `$derived`. React works them out in each render, and React
 Compiler decides what to keep.
+
+</Comparison>

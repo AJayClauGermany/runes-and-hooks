@@ -1,0 +1,10 @@
+---
+// Tailwind's reset takes the look from what Markdown makes. These classes give it back, and reach
+// direct children only, because the exercises can be in here too.
+---
+
+<div
+  class="[&>h2]:h3 [&>p_a]:anchor [&>ul_a]:anchor [&>p_code]:code [&>ul_code]:code space-y-6 [&>p]:max-w-prose [&>ul]:max-w-prose [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-6"
+>
+  <slot />
+</div>
