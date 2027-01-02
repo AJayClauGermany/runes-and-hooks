@@ -13,6 +13,7 @@ import { nudge } from './day-12';
 import { averageLoad, planDeliveries } from './day-13';
 import { flakes } from './day-14';
 import { move, parseProgram, stacks } from './day-16';
+import { percentSpent, totalCost } from './day-17';
 import { layLights } from './day-19';
 import { pickOther, splitJoke } from './day-20';
 import { snowflake, snowflakeFileName } from './day-22';
@@ -166,6 +167,15 @@ test('day 16: programs, walls and stacks', () => {
       { ...gift, id: 1 },
     ]),
   ).toEqual([{ x: 3, y: 4, count: 2 }]);
+});
+
+test('day 17: what is spent', () => {
+  const costs = [0.1, 0.2].map((cost, id) => ({ id, name: 'Gift', cost }));
+  expect(totalCost(costs)).toBe(0.3);
+  expect(percentSpent(1, 3)).toBe(33);
+  expect(percentSpent(4, 3)).toBe(100);
+  expect(percentSpent(1, 0)).toBe(100);
+  expect(percentSpent(0, 0)).toBe(0);
 });
 
 test('day 19: a chase lights up in order', () => {

@@ -1,0 +1,32 @@
+---
+summary: Money that adds up as gifts come and go, and a number that may be empty for a moment.
+---
+
+import { Day17 } from '@repo/react/day-17';
+import reactSource from '@repo/react/day-17?raw';
+import SvelteDay17 from '@repo/svelte/day-17';
+import svelteSource from '@repo/svelte/day-17?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Festive Funds" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day17 slot="react" client:load />
+  <SvelteDay17 slot="svelte" client:load />
+
+## What differs
+
+- **A number that may be empty.** In Svelte, `bind:value` gives a number, or `null` while the input is empty,
+  so the input can stay empty while the budget counts as 0. In React, an input that follows the number
+  would show a 0 at once. So this one is uncontrolled: it has a `defaultValue` and only reports what
+  is typed.
+- **The form.** In React the `action` gets what was typed, and React clears the form after it. In Svelte the
+  inputs are bound to `gift` and `cost`, and `add` empties them.
+- **The list.** In Svelte, `push` and `splice` change `purchases` in place. React makes a new list with a
+  spread or with `filter`.
+
+What is spent, what is left and the percentage are worked out from the purchases and the budget in
+both, never stored.
+
+</Comparison>
