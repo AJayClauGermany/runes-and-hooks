@@ -32,7 +32,9 @@ Other commands: `pnpm build`, `pnpm build:farm`, `pnpm test`, `pnpm lint`, `pnpm
 
 ## Where things are
 
-- `packages/exercises`: the calendar, and which days are ready.
+- `packages/exercises`: the calendar, which days are ready, and what each day is
+  ([SPEC.md](packages/exercises/SPEC.md)). Also each day's types, data loading and plain functions, which
+  know nothing of either framework and so are written once.
 - `packages/react`, `packages/svelte`: the exercises. Every site uses these; nothing is written twice.
 - `packages/elements-react`, `packages/elements-svelte`: the same exercises as custom elements.
 - `packages/tailwind-config`: the Skeleton theme and the styles all four sites share.
@@ -40,7 +42,7 @@ Other commands: `pnpm build`, `pnpm build:farm`, `pnpm test`, `pnpm lint`, `pnpm
 
 ## Add a day
 
-For day 1, with day 0 as the pattern:
+For day 1, with day 0 as the pattern and `packages/exercises/SPEC.md` as the brief:
 
 1. Write `packages/react/src/day-01/index.tsx` and `packages/svelte/src/day-01/index.svelte`, each
    with a test beside it, and add them to `days` in each package's `src/index.ts`.
