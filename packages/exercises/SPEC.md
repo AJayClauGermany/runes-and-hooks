@@ -301,12 +301,14 @@ Loads `getJokes`. Props: `label`.
 
 Props: `label`.
 
-- Buttons for each of `places` and "Use my location" (`findMe`); `aria-pressed` on the chosen one. The
-  first place is chosen at the start, and its weather loads on mount.
+- Buttons for each of `places` and "Use my location" (`findMe`), in `flex flex-wrap gap-2`. The chosen one
+  is `preset-filled-primary-500` with `aria-pressed`, the others `preset-tonal`. The first place is chosen at
+  the start, and its weather loads on mount. To choose a place again loads it again.
 - While it loads, the loading text; if it fails, the usual alert; if the location is refused,
   `<p role="alert">Could not find where you are.</p>`, and the weather stays. An answer for a place that
-  is no longer chosen must never show.
-- The place, `h3.h5`; sky emoji (`text-6xl`, hidden from screen readers) and its text; a `dl` in a grid
+  is no longer chosen must never show, nor may a late answer about the location undo a later choice.
+- The place, `h3.h5`; sky emoji (`text-6xl`, hidden from screen readers) and its text in
+  `<p class="flex items-center gap-4">`; a `dl` in a grid
   of Temperature ("{n} °C"), Feels like, Wind ("{n} km/h") and Snowfall ("{n} cm"); and `sleighAdvice`.
 
 ## Day 22: a snowflake for a name
