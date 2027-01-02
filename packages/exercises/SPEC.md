@@ -193,9 +193,10 @@ Loads `getAllPresents`, 10,000 of them. Props: `label`.
 - Range "Sleigh capacity: {n} kg", from 20 to 200 in steps of 10, starting at 100. Replanning
   (`planDeliveries`) takes long enough to notice, and the slider must stay smooth if the framework has
   an idiomatic way to do that.
-- `<dl class="grid grid-cols-3 gap-4">`: Deliveries, Presents, Average load (`formatWeight`), with
+- `<dl class="grid grid-cols-3 gap-4">`, its numbers `text-xl`: Deliveries, Presents, Average load (`formatWeight`), with
   `formatNumber` for the counts.
-- One delivery at a time: buttons "Previous" and "Next" with "Delivery {i} of {n}" between them;
+- One delivery at a time, in `flex items-center justify-between gap-2`: buttons "Previous" and "Next"
+  with "Delivery {i} of {n}", a `p`, between them;
   disabled at the ends; back to the first when the capacity changes. Below, its weight and a scrolling
   `ul` of its presents, name and weight.
 
