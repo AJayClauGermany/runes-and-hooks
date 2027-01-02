@@ -1,0 +1,32 @@
+---
+summary: A day replayed in a minute and a half, with a clock in an effect and totals that follow from it.
+---
+
+import { Day05 } from '@repo/react/day-05';
+import reactSource from '@repo/react/day-05?raw';
+import SvelteDay05 from '@repo/svelte/day-05';
+import svelteSource from '@repo/svelte/day-05?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Present Progress" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day05 slot="react" client:load />
+  <SvelteDay05 slot="svelte" client:load />
+</Comparison>
+
+## What differs
+
+- **Work that is not repeated.** The clock moves ten times a second, but the list of elves does not
+  change. In Svelte, each `$derived` runs again only when something it reads has changed. In React, the
+  whole `Dashboard` function runs again. React Compiler keeps what did not change, so there is nothing
+  about it in the source: neither `useMemo`, nor a sign of which parts are kept.
+- **State that is large and never changes.** `$state.raw` tells Svelte not to make the long list of tasks
+  reactive inside. React state always works that way.
+- **Pieces of markup.** The two totals are a snippet in Svelte, which stays in the file and can use what
+  is around it. In React they are a component of their own, with props. React also puts the dashboard
+  in its own component, so that its clock starts when it appears. Svelte's clock waits for `playing`.
+
+The clock itself is nearly the same in both: an effect that starts a timer while the day is playing,
+and stops it in the function that it returns.
