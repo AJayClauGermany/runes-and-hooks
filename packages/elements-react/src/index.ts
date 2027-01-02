@@ -5,3 +5,4 @@ import './day-03';
 import './day-04';
 import './day-05';
 import './day-06';
+import './day-07';
