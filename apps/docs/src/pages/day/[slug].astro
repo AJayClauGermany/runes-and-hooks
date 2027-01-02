@@ -15,9 +15,16 @@ export async function getStaticPaths() {
 
 const { exercise, entry } = Astro.props;
 const { Content } = await render(entry);
+
+// Tailwind's reset takes the look from what Markdown makes. These reach its direct children only,
+// because the exercises are in there too.
+const notes =
+  'space-y-6 [&>h2]:h3 [&>p]:max-w-prose [&>ul]:max-w-prose [&>ul]:list-disc [&>ul]:space-y-2 [&>ul]:pl-6 [&>p_a]:anchor [&>ul_a]:anchor [&>p_code]:code [&>ul_code]:code';
 ---
 
 <Base title={exercise.title}>
   <p>{entry.data.summary}</p>
-  <Content />
+  <div class={notes}>
+    <Content />
+  </div>
 </Base>

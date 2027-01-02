@@ -12,7 +12,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body data-theme="cerberus">
-        <main className="mx-auto max-w-2xl space-y-6 p-8">
+        <main className="mx-auto max-w-2xl space-y-6 p-4 sm:p-8">
           <Link href="/" className="anchor">
             Advent of React
           </Link>

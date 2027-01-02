@@ -41,7 +41,7 @@ Loads `getChildren`. Props: `label`.
 
 - A form, `flex flex-wrap items-end gap-2`, its labels `label flex-1`: text input "Name" (required), number input "Tally"
   (required, starts at 0), submit button "Add". Adding puts the child at the top, trims the name,
-  ignores a blank one, and clears the form.
+  ignores a blank one, and clears the form in either case.
 - `Show`: a `<select class="select">` in a label, with the options All, Naughty and Nice.
 - `<p>{n} nice, {m} naughty</p>`, which counts everybody, not only who is shown.
 - A scrolling `<ul class="divide-y divide-surface-500/30">`. Each `li` (`flex items-center gap-2 py-2`)
