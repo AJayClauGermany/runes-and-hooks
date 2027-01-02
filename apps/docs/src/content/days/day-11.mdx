@@ -1,0 +1,32 @@
+---
+summary: A form whose result changes on submit, and pops in for each new name.
+---
+
+import { Day11 } from '@repo/react/day-11';
+import reactSource from '@repo/react/day-11?raw';
+import SvelteDay11 from '@repo/svelte/day-11';
+import svelteSource from '@repo/svelte/day-11?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Tinsel Transformers" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day11 slot="react" client:load />
+  <SvelteDay11 slot="svelte" client:load />
+
+## What differs
+
+- **The form.** Day 1's form `action` would not do here: React clears the form after it, and this name
+  should stay. So React goes back to `onSubmit`, stops the browser itself and reads the `FormData`.
+  That looks much like Svelte, which stops the browser too and binds the input to `name`.
+- **Popping in again.** React puts a `key` on the paragraph, and a new name makes a new element. Svelte
+  has a block for that, `{#key}`. Its transition also needs `|global`, because a transition plays by
+  default only when the block right around it is the one that changes.
+- **Loading.** React keeps `names` and `failed`, and the two say which of three things to show. Svelte
+  gives the promise to `{#await}`, and the names have no state of their own.
+
+In both there are two names: the one that is being typed and the one that was sent. Only the second
+decides what is shown.
+
+</Comparison>
