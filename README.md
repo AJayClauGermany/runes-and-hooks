@@ -6,8 +6,8 @@ idiomatically in both, with the tools of the time.
 
 The exercises are the 24 challenges of Svelte Society's
 [Advent of Svelte 2023](https://advent.sveltesociety.dev/2023). Day 0 is ours, and only proves that
-everything is wired up. Days 1 to 24 are written in both, and `apps/docs` shows each pair side by side,
-with what differs and the source. As web components, only day 0 exists so far.
+everything is wired up. `apps/docs` shows each pair side by side, with what differs and the source.
+`apps/compare` shows the same pairs as web components, in a page of neither framework.
 
 ## Run it
 
@@ -25,7 +25,7 @@ pnpm dev
 | `apps/next`           | <http://localhost:3000> | Next.js 15.5   | Turbopack in dev, webpack for the build | The React exercises                    |
 | `apps/sveltekit`      | <http://localhost:5173> | SvelteKit 2.15 | Vite 6                                  | The Svelte exercises                   |
 | `apps/docs`           | <http://localhost:4321> | Astro 5.1      | Vite 6                                  | Both as islands, with their source     |
-| `apps/compare`        | <http://localhost:3001> | Nuxt 3.21      | Rspack 1.7                              | Day 0, both as web components          |
+| `apps/compare`        | <http://localhost:3001> | Nuxt 3.21      | Rspack 1.7                              | Both as web components                 |
 | `packages/elements-*` |                         | none           | Rolldown beta, and Farm 1.6             | The web components as standalone files |
 
 Other commands: `pnpm build`, `pnpm build:farm`, `pnpm test`, `pnpm lint`, `pnpm check-types` and
@@ -37,7 +37,8 @@ Other commands: `pnpm build`, `pnpm build:farm`, `pnpm test`, `pnpm lint`, `pnpm
   ([SPEC.md](packages/exercises/SPEC.md)). Also each day's types, data loading and plain functions, which
   know nothing of either framework and so are written once.
 - `packages/react`, `packages/svelte`: the exercises. Every site uses these; nothing is written twice.
-- `packages/elements-react`, `packages/elements-svelte`: exercises as custom elements. Only day 0 so far.
+- `packages/elements-react`, `packages/elements-svelte`: the exercises as custom elements. They
+  render into the page itself, which brings the styles: Tailwind, and Leaflet's for day 24.
 - `packages/tailwind-config`: the Skeleton theme and the styles all four sites share.
 - `packages/eslint-config`, `packages/typescript-config`: shared settings.
 
@@ -50,12 +51,11 @@ For day 1, for example:
 2. The components, `packages/react/src/day-01/index.tsx` and `packages/svelte/src/day-01/index.svelte`,
    each with a test beside it, and both in `days` in their package's `src/index.ts`.
 3. The comparison, in `apps/docs/src/content/days/day-01.mdx`.
-4. Its number in `ready` in `packages/exercises/src/index.ts`. A test fails if either framework lacks a
+4. The elements, `packages/elements-react/src/day-01.ts` and `packages/elements-svelte/src/day-01.svelte`,
+   imported in each `src/index.ts`. The props are attributes, such as `initial-budget` for
+   `initialBudget`.
+5. Its number in `ready` in `packages/exercises/src/index.ts`. A test fails if either framework lacks a
    day that is ready.
-
-Still to come for all but day 0, which is the pattern: the elements, in
-`packages/elements-react/src/day-01.ts` and `packages/elements-svelte/src/day-01.svelte`, imported in each
-`src/index.ts`. Until then the pages of those days in `apps/compare` stay empty.
 
 ## Deploy to Vercel
 
@@ -86,6 +86,10 @@ fixed there and these sites are public. Each is at the last release of the major
   Next.js takes for no id. `apps/next` uses hashed ids instead.
 - **Rspack in Nuxt** 3.15 needed help to find its loaders under pnpm and to render pages in dev, and
   had to stay at Rspack 1.2.2. Nuxt 3.21 needs none of that.
+- **Nuxt 3.21 with Rspack** leaves the global styles out of a built page: it drops the link as if it had
+  inlined them. `apps/compare` turns inlining off.
 - **Rolldown and Farm** cannot run React Compiler themselves, so Babel runs first.
-- **Do not compare the sizes of the element bundles yet.** Skeleton's Svelte package brings in
-  components that day 0 does not use, which makes the Svelte bundle look larger than it is.
+- **Rolldown's beta** cannot emit the images in Leaflet's CSS, so the page loads that CSS, not the element.
+- **Farm** gives `import()` of a CommonJS module, here Leaflet, no `default`. A small plugin adds it.
+- **Do not compare the sizes of the element bundles yet.** Skeleton brings in components that
+  no exercise uses, and more of them in Svelte, which makes that bundle look larger than it is.
