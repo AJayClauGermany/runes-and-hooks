@@ -1,0 +1,31 @@
+---
+summary: A reading every second, an average, and a chart that moves.
+---
+
+import { Day04 } from '@repo/react/day-04';
+import reactSource from '@repo/react/day-04?raw';
+import SvelteDay04 from '@repo/svelte/day-04';
+import svelteSource from '@repo/svelte/day-04?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Heart of Christmas" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day04 slot="react" client:load />
+  <SvelteDay04 slot="svelte" client:load />
+</Comparison>
+
+## What differs
+
+- **What an effect depends on.** React's effect has a list, `[interval]`, and a lint rule checks it.
+  Svelte has no list: `$effect` notices that `interval` is read while it runs. The catch is that it only
+  notices what is read before the first `await`. Here that helps, because `readings` is used after it.
+- **Adding a reading.** In Svelte, `readings.push(rate)` is enough. In React, the effect still sees the
+  `readings` of the render it came from, so it passes `setReadings` a function that gets the current
+  list and returns a new one.
+- **The period.** `bind:value` gives back the number that the option was given. In React, the `onChange`
+  reads text from the page and turns it into a number.
+
+The loop is almost the same, line for line: an `AbortController`, a timer, a flag for a request that is
+under way, and a function that the effect returns to stop it all.
