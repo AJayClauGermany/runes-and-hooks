@@ -90,7 +90,7 @@ and go on; the next that works clears it. Props: `label`, `interval`.
 Loads `getTasks`, then replays the day: a clock starts at `firstMinute` and moves on one minute every
 `interval` ms (prop, 100 by default) until `lastMinute`. Props: `label`, `interval`.
 
-- A row with the clock, `<output class="text-2xl">{formatMinute}</output>`, and a button, "Pause" or
+- A row (`flex items-center justify-between`) with the clock, `<output class="text-2xl">{formatMinute}</output>`, and a button, "Pause" or
   "Play". At the end of the day the button is "Replay" and goes back to `firstMinute`.
 - "Time": `<input type="range" class="w-full">` from 0 to `lastMinute`, which moves the clock.
 - "Elf": a select with "Everyone" (value `''`) and each elf.
