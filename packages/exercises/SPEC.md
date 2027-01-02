@@ -122,12 +122,12 @@ Props: `label`, `initialText` (`'Hello World'`).
 
 Props: `label`, `pairs` (24).
 
-- A row: "Moves: {n}", "Time: {formatSeconds}", and "Best: {moves} moves in {time}" or "Best: –".
-- Button "New game". The first game is dealt on mount, since dealing is random; before that the grid
+- A row of paragraphs, `flex flex-wrap gap-4`: "Moves: {n}", "Time: {formatSeconds}", and "Best: {moves} moves in {time}" or "Best: –".
+- Button "New game" (`btn preset-tonal`). The first game is dealt on mount, since dealing is random; before that the grid
   has the same number of closed, disabled cards.
 - A grid, `grid grid-cols-6 gap-2 sm:grid-cols-8`, of `button`s, `aspect-square rounded
 bg-primary-500`, `overflow-hidden`. A closed card is named "Card {position}" and shows nothing; an
-  open or matched one holds `<img alt="Picture {picture}">` and its button is disabled. A matched one
+  open or matched one holds `<img alt="Picture {picture}" class="size-full object-cover">` and its button is disabled. A matched one
   also has `opacity-50`.
 - Opening two cards is one move. If they differ, both close after `openFor`, and no card opens until
   then. The clock starts with the first card and stops at the last pair.
