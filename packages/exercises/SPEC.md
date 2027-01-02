@@ -139,9 +139,10 @@ bg-primary-500`, `overflow-hidden`. A closed card is named "Card {position}" and
 Props: `label`, `target` (a `Date`, `nextChristmas` by default).
 
 - `<div role="timer" class="grid grid-cols-4 gap-2 text-center">`. Each part of `timeUntil`:
-  `<div class="card preset-tonal p-2"><div class="text-3xl tabular-nums">{value}</div><div>{unit}</div></div>`.
+  `<div class="card preset-tonal py-2"><div class="text-2xl tabular-nums sm:text-3xl">{value}</div><div class="text-xs sm:text-base">{unit}</div></div>`.
   Until mounted, each value is "–".
-- It follows the clock, and does not drift by counting ticks. At zero: `<p>Merry Christmas! 🎄</p>`.
+- It follows the clock, and does not drift by counting ticks. It changes on the whole second that is
+  left, so that both versions change together, and its timer stops at zero. At zero: `<p>Merry Christmas! 🎄</p>`.
 
 ## Day 10: a pop-up
 
