@@ -14,6 +14,7 @@ export default ts.config(
       '.astro/',
       '.nuxt/',
       '.output/',
+      '.vercel/',
     ],
   },
   js.configs.recommended,

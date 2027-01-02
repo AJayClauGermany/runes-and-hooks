@@ -28,12 +28,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@nuxt/cli": "catalog:",
-      "@rollup/plugin-replace": "catalog:",
-      "@rspack/core": "catalog:",
-      "nitropack": "catalog:",
       "svelte": "catalog:",
-      "vite": "catalog:"
+      "vite@<7": "catalog:"
     }
   }
 }
