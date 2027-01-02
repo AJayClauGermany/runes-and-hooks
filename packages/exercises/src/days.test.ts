@@ -60,6 +60,7 @@ test('day 6: half a second between taps is 120 beats a minute', () => {
   expect(beatsPerMinute(taps)).toBe(120);
   expect(addTap(taps, 9000)).toEqual([9000]);
   expect(beatsPerMinute([0])).toBeUndefined();
+  expect(addTap([500], 500)).toEqual([500]);
 });
 
 test('day 7: Morse code and its timing', () => {

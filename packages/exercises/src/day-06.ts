@@ -5,6 +5,7 @@ const longestHistory = 9;
 /** `time` is in milliseconds, from `performance.now()`. */
 export const addTap = (taps: readonly number[], time: number) => {
   const last = taps.at(-1);
+  if (time === last) return [...taps];
   return last !== undefined && time - last > longestGap
     ? [time]
     : [...taps, time].slice(-longestHistory);
