@@ -1,0 +1,31 @@
+---
+summary: Many controls for one picture, a file from the visitor, and a component from another day.
+---
+
+import { Day15 } from '@repo/react/day-15';
+import reactSource from '@repo/react/day-15?raw';
+import SvelteDay15 from '@repo/svelte/day-15';
+import svelteSource from '@repo/svelte/day-15?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Sparkling Snowglobes" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day15 slot="react" client:load />
+  <SvelteDay15 slot="svelte" client:load />
+
+## What differs
+
+- **The chosen file.** In Svelte, `bind:files` makes it state, and the effect that makes its URL also takes
+  the URL back. In React, `onChange` makes the URL, and the effect is only there to take it back.
+- **Clearing the file.** An input for a file cannot be set from state in React, so the code needs a
+  `ref` to empty it. In Svelte the binding works both ways, but it wants a list of files, and the way
+  to get an empty one is `new DataTransfer().files`.
+- **Objects as options.** In Svelte the value of an option can be any object, so `scene` is the scene. In
+  React it is text, so the state holds the scene's name and the code looks the scene up.
+
+Using a component from another day is the same in both: import it and give it its props. The source of
+`Snowfall` is on the page of [day 14](/day/day-14).
+
+</Comparison>
