@@ -1,0 +1,39 @@
+---
+summary: A component of its own that waits, rises in, and closes.
+---
+
+import { Day10 } from '@repo/react/day-10';
+import reactSource from '@repo/react/day-10?raw';
+import reactPopup from '@repo/react/day-10/Popup.tsx?raw';
+import SvelteDay10 from '@repo/svelte/day-10';
+import svelteSource from '@repo/svelte/day-10?raw';
+import sveltePopup from '@repo/svelte/day-10/Popup.svelte?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Pop-up! Spreading the holiday cheer" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison
+  {...{ reactSource, svelteSource }}
+  reactParts={{ 'Popup.tsx': reactPopup }}
+  svelteParts={{ 'Popup.svelte': sveltePopup }}
+>
+  <Day10 slot="react" client:load />
+  <SvelteDay10 slot="svelte" client:load />
+
+## What differs
+
+- **Leaving.** In Svelte, `transition:fly` plays both ways: the pop-up stays on the page until it has
+  flown out. In React it rises in with a CSS animation, but once `open` is false it is gone at once.
+  Keeping it a little longer would take more state, or a library.
+- **Content from outside.** Both pass it as `children`. In React that is a value, written `{children}`. In
+  Svelte 5 it is a snippet, which is a function, written `{@render children()}`. It took the place of
+  the `<slot />` of Svelte 4.
+- **A second opinion.** Svelte's compiler warns of a key handler on a dialog. Here it is meant, as the
+  key comes from the button inside, so a comment says so. React itself has no such check; there it
+  comes from a lint plugin, if a project has one.
+
+A parent tells a child in the same way in both: the pop-up gets `open` and a function to call, and
+never changes `open` itself.
+
+</Comparison>

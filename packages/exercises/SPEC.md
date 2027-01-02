@@ -149,15 +149,15 @@ Props: `label`, `target` (a `Date`, `nextChristmas` by default).
 No data. Props: `label`, `delay` (3000 ms), `message` ("Merry Christmas and happy holidays!").
 
 - The component shows a small "site": `<div class="relative h-64 overflow-hidden rounded border
-border-surface-500/30 p-4">` with the text "A website, minding its own business."
+border-surface-500/30 p-4">` with the text "A website, minding its own business." in a `p`.
 - After `delay` the pop-up comes in over it: a `role="dialog"` with `aria-label="A greeting from Santa"`,
   `absolute inset-x-4 bottom-4 card preset-filled-primary-500 flex items-center gap-4 p-4`, with 🎅
   (`text-5xl`, hidden from screen readers), the message (`flex-1`), and a button "Close". It does not
-  take the focus. Escape closes it while the focus is inside the component.
+  take the focus. Escape closes it while the focus is inside it.
 - It rises in, and leaves with a transition where that is idiomatic.
 - Once it is closed, a button "Show again" opens it at once.
 - The pop-up is its own component, `Popup.tsx` or `Popup.svelte`, with props `open`, `onclose` (React:
-  `onClose`) and its content as children.
+  `onClose`) and its content, the 🎅 and the message, as children.
 
 ## Day 11: elf names
 
