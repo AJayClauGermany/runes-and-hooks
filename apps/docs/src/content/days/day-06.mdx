@@ -1,0 +1,31 @@
+---
+summary: Pointer and keyboard events, and a beat worked out from the last few taps.
+---
+
+import { Day06 } from '@repo/react/day-06';
+import reactSource from '@repo/react/day-06?raw';
+import SvelteDay06 from '@repo/svelte/day-06';
+import svelteSource from '@repo/svelte/day-06?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Misteltoe Metronome" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day06 slot="react" client:load />
+  <SvelteDay06 slot="svelte" client:load />
+</Comparison>
+
+## What differs
+
+- **Changing state.** Svelte assigns to `taps`, and the function can read the time where it needs it.
+  React passes `setTaps` a function of the current list. React may call that function twice to check
+  that it is pure, so the time is read before it, not in it.
+- **Events.** Both write the handlers as attributes, since Svelte 5 dropped `on:click` for `onclick`.
+  Svelte's are named like the browser's and get its own events. React has its own names, such as
+  `onPointerDown`, and its own event objects with their own types.
+- **Values that follow.** `bpm` and the closest song are plain constants in React, because the function
+  runs again for each tap. In Svelte the script runs once, so they need `$derived`.
+
+This is where the two come closest. The three handlers do the same things in the same order, and both
+need the same care so that one press is not counted twice.
