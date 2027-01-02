@@ -8,3 +8,4 @@ import './day-06';
 import './day-07';
 import './day-08';
 import './day-09';
+import './day-10';
