@@ -286,7 +286,7 @@ Props: `label`.
   place, its colour as background, and a glow: `box-shadow: 0 0 1rem {colour}`. The brightness is the
   opacity of a wrapper. Off: no glow, no animation, and the lights at opacity 0.2. All patterns but
   steady use `animate-glow`, with the cycle as duration and `-delay * cycle` as delay, and stop for
-  `motion-reduce`.
+  `motion-reduce`. With another number of lights they all start again, so that none is out of step.
 
 ## Day 20: cracker jokes
 

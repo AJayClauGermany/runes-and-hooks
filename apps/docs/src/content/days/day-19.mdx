@@ -1,0 +1,32 @@
+---
+summary: A string of lights with six controls, where CSS does the blinking.
+---
+
+import { Day19 } from '@repo/react/day-19';
+import reactSource from '@repo/react/day-19?raw';
+import SvelteDay19 from '@repo/svelte/day-19';
+import svelteSource from '@repo/svelte/day-19?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Polar Lights" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day19 slot="react" client:load />
+  <SvelteDay19 slot="svelte" client:load />
+
+## What differs
+
+- **Classes that come and go.** In Svelte `class` takes a list or an object, and `animate-glow` is in it only
+  while `animated` is true. That was new in 5.16, of December 2024. React takes one text, so the code
+  builds it with a template. Many projects add a small library such as clsx for that.
+- **Styles that come and go.** Svelte sets each with its own `style:` and leaves out what is `null`. React
+  takes one object and leaves out what is `undefined`.
+- **Starting in step.** An animation starts with its element, so a light that is added later would blink
+  out of time. Both make all the lights new when their number changes: React with a `key`, Svelte
+  with a `{#key}` block.
+
+Where each light hangs and when it blinks is worked out by a plain function, and there is no timer in
+either.
+
+</Comparison>
