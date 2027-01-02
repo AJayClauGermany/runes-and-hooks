@@ -9,3 +9,4 @@ import './day-07.svelte';
 import './day-08.svelte';
 import './day-09.svelte';
 import './day-10.svelte';
+import './day-11.svelte';
