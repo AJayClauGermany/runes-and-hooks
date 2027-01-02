@@ -1,0 +1,31 @@
+---
+summary: A card with controls that change it at once, and decorations to drag or move by keyboard.
+---
+
+import { Day12 } from '@repo/react/day-12';
+import reactSource from '@repo/react/day-12?raw';
+import SvelteDay12 from '@repo/svelte/day-12';
+import svelteSource from '@repo/svelte/day-12?raw';
+import Comparison from '../../components/Comparison.astro';
+
+The idea is the challenge "Greetings and salutations" from
+[Advent of Svelte 2023](https://advent.sveltesociety.dev/2023).
+
+<Comparison {...{ reactSource, svelteSource }}>
+  <Day12 slot="react" client:load />
+  <SvelteDay12 slot="svelte" client:load />
+
+## What differs
+
+- **Moving one of many.** In Svelte, `decoration` is part of the state, so the handler changes it where it
+  is, with `Object.assign`. In React it must not be changed: `move` finds it by its `id` and makes a
+  new list with a new object in its place.
+- **Many controls.** Each has one `bind:value` in Svelte, and the size comes back as a number. React has a
+  `value` and an `onChange` for each, and `Number()` where it is needed.
+- **Styles.** Svelte sets one property at a time, such as `style:left`. React takes them as an object, in
+  which a plain number means pixels.
+
+The pointer, which looks like the hard part, is the same in both. The button captures it, the browser
+then sends it every move, and neither framework has to know of it.
+
+</Comparison>
